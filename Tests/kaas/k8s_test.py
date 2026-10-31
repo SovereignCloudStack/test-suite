@@ -225,7 +225,11 @@ def provision(subjects):
     if len(subjects) > 1:
         do_multiple_subjects('provision', subjects)
         return
-    init_plugin(subjects[0], statedir=STATE_PATH).create_cluster()
+    # remove stale kubeconfig (TODO refactor to make this cleaner)
+    kubeconfig = os.path.join(STATE_PATH, subjects[0], 'kubeconfig.yaml')
+    if os.path.isfile(kubeconfig):
+        os.remove(kubeconfig)
+    plugin = init_plugin(subjects[0], statedir=STATE_PATH).create_cluster()
 
 
 @cli.command()

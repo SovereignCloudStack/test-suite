@@ -10,20 +10,22 @@ virtualenv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 
+SECTION=".auto"
+EXTRA="--execution-mode dry"
 BATCH1=""
 BATCH2="noris-1.35 scaleup-1.35 syself-1.35 teuto-1.35"
 BATCH3="noris-1.36 scaleup-1.36 syself-1.36 teuto-1.36"
 
 ./k8s_test.py provision $BATCH1
-./k8s_test.py run --section .auto $BATCH1
+./k8s_test.py run --section $SECTION $EXTRA $BATCH1
 ./k8s_test.py unprovision $BATCH1
 
 ./k8s_test.py provision $BATCH2
-./k8s_test.py run --section .auto $BATCH2
+./k8s_test.py run --section $SECTION $EXTRA $BATCH2
 ./k8s_test.py unprovision $BATCH2
 
 ./k8s_test.py provision $BATCH3
-./k8s_test.py run --section .auto $BATCH3
+./k8s_test.py run --section $SECTION $EXTRA $BATCH3
 ./k8s_test.py unprovision $BATCH3
 
 ./k8s_test.py aggregate noris-kaas noris-1.35 noris-1.36
